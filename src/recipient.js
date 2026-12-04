@@ -1,2 +1,3 @@
-// La columna K (11) es la fuente oficial indicada por el administrador.
-export const readRecipient = row => String(row.getCell(11).text ?? '').trim();
+export function cellText(cell,depth=0){if(!cell||depth>3)return '';if(cell.isMerged&&cell.master&&cell.master!==cell)return cellText(cell.master,depth+1);const v=cell.value;if(v&&typeof v==='object'){if('formula' in v||'sharedFormula' in v)return v.result==null||typeof v.result==='object'?'':String(v.result).trim();if(Array.isArray(v.richText))return v.richText.map(t=>t.text??'').join('').trim();if('text' in v)return String(v.text??'').trim();if('error' in v)return '';}return String(cell.text??v??'').trim();}
+export const readRecipient=row=>cellText(row.getCell(11));
+export const recipientStats=rows=>{const withRecipient=rows.filter(r=>typeof r.destinatario==='string'&&r.destinatario.trim()).length;return {withRecipient,withoutRecipient:rows.length-withRecipient};};

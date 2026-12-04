@@ -17,3 +17,6 @@ Puedes marcar tickets en varias páginas de la misma búsqueda y pulsar Imprimir
 
 ## Destinatario y tickets V3
 El destinatario se lee siempre de la columna K (11), independientemente de su encabezado. Los registros antiguos o sin valor muestran «No registrado». Al agregar/actualizar, un destinatario vacío conserva el dato anterior; el reemplazo completo utiliza solo el Excel nuevo. Para incorporar destinatarios históricos, vuelve a cargar el Excel completo con dicha columna. Los comprobantes alargados muestran escudo, HT, fecha, documento, destinatario y asunto; la impresión conserva esos campos y oculta acciones. Son consultas informativas, no cargos de recepción.
+
+## Versión 3.3
+Recarga el Excel original y selecciona la hoja correcta. Comprueba la muestra de destinatarios de K. Si hay fórmulas, recalcula y guarda el Excel. Se bloquea la publicación con destinatarios vacíos. El panel muestra los conteos guardados. Los registros históricos no incluidos en el Excel pueden seguir sin destinatario.
