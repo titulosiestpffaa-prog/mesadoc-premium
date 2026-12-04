@@ -1,1 +1,15 @@
-{"name":"mesadoc-premium","version":"1.0.0","type":"module","scripts":{"dev":"vite","build":"vite build","test":"node --test"},"dependencies":{"@netlify/blobs":"^10.0.0","@netlify/identity":"latest","exceljs":"^4.4.0","vite":"^6.0.0"}}
+{
+  "name": "buscadocs",
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^10.0.0",
+    "exceljs": "^4.4.0",
+    "vite": "^6.0.0"
+  }
+}
