@@ -1,4 +1,4 @@
-# BuscaDOCs 3.2 — Documentos emitidos al Ministerio
+# BuscaDOCs 3.4 — Documentos emitidos al Ministerio
 
 ## Despliegue
 Descomprime el ZIP y sube su contenido a GitHub. Importa el repositorio en Netlify. El archivo netlify.toml configura `npm run build`, `dist`, `netlify/functions` y Node 22. No arrastres el código fuente a Netlify Drop: necesita compilación y funciones.
@@ -19,4 +19,7 @@ Puedes marcar tickets en varias páginas de la misma búsqueda y pulsar Imprimir
 El destinatario se lee siempre de la columna K (11), independientemente de su encabezado. Los registros antiguos o sin valor muestran «No registrado». Al agregar/actualizar, un destinatario vacío conserva el dato anterior; el reemplazo completo utiliza solo el Excel nuevo. Para incorporar destinatarios históricos, vuelve a cargar el Excel completo con dicha columna. Los comprobantes alargados muestran escudo, HT, fecha, documento, destinatario y asunto; la impresión conserva esos campos y oculta acciones. Son consultas informativas, no cargos de recepción.
 
 ## Versión 3.3
-Recarga el Excel original y selecciona la hoja correcta. Comprueba la muestra de destinatarios de K. Si hay fórmulas, recalcula y guarda el Excel. Se bloquea la publicación con destinatarios vacíos. El panel muestra los conteos guardados. Los registros históricos no incluidos en el Excel pueden seguir sin destinatario.
+Recarga el Excel original y selecciona la hoja correcta. Comprueba la muestra de destinatarios de K. Si hay fórmulas, recalcula y guarda el Excel. Los destinatarios vacíos generan un aviso, pero no bloquean la publicación. En reemplazo completo se muestran como «No registrado». En actualización incremental se conserva el destinatario anterior si existe. El panel muestra los conteos guardados. Los registros históricos no incluidos en el Excel pueden seguir sin destinatario.
+
+## Versión 3.4
+Se permite publicar y reemplazar el Excel con destinatarios vacíos. La comprobación posterior compara los datos efectivamente esperados tras la actualización, incluyendo los destinatarios históricos conservados.

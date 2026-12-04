@@ -2,3 +2,5 @@ import {test} from 'node:test';import assert from 'node:assert/strict';import {s
 test('destinatario con tildes y búsqueda general',()=>{const r={...a,destinatario:'Dirección General de Educación'};assert.deepEqual(search([r,b],'direccion educacion','recipient'),[r]);assert.deepEqual(search([r,b],'educacion','all'),[r]);});
 test('registros antiguos sin destinatario compatibles',()=>assert.deepEqual(search([a],'certificados'),[a]));
 test('actualización conserva destinatario anterior si falta',()=>{const r={...a,destinatario:'Ministerio de Defensa'};assert.equal(merge([r],[a])[0].destinatario,r.destinatario);assert.equal(merge([r],[{...a,destinatario:'Otro'}])[0].destinatario,'Otro');});
+
+test('reemplazo completo admite destinatarios vacíos y conserva los presentes',()=>{const rows=merge([{...a,destinatario:'Anterior'}],[{...a,destinatario:''},{...b,destinatario:'Oficina Legal'}],true);assert.equal(rows.length,2);assert.equal(rows[0].destinatario,'');assert.equal(rows[1].destinatario,'Oficina Legal');});
