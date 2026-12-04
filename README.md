@@ -1,4 +1,4 @@
-# BuscaDOCs 3.0 — Documentos emitidos al Ministerio
+# BuscaDOCs 3.2 — Documentos emitidos al Ministerio
 
 ## Despliegue
 Descomprime el ZIP y sube su contenido a GitHub. Importa el repositorio en Netlify. El archivo netlify.toml configura `npm run build`, `dist`, `netlify/functions` y Node 22. No arrastres el código fuente a Netlify Drop: necesita compilación y funciones.
@@ -10,8 +10,10 @@ Sube un archivo XLSX y selecciona la hoja. Encabezados: CODIGO, FECHA DE EMISIÓ
 ## Impresión
 Cada ticket incluye el escudo institucional original. Imprimir selecciona un único ticket; Imprimir página incluye los resultados de la página actual (hasta 20). El navegador permite guardar como PDF. El encabezado, buscador y botones se ocultan al imprimir.
 
+Puedes marcar tickets en varias páginas de la misma búsqueda y pulsar Imprimir selección. Una búsqueda nueva o cambio de filtro de año o modalidad limpia la selección. Limpiar selección desmarca todos.
+
 ## Verificación
 `npm install`, `npm test`, `npm run build`. Ejecutar las pruebas de búsqueda, actualización y autenticación con npm test. La compilación e integración Netlify no pudieron verificarse porque el entorno no resolvió registry.npmjs.org. No incluye XLS antiguo, PWA ni modo oscuro.
 
 ## Destinatario y tickets V3
-La columna DESTINATARIO (también DESTINO o DIRIGIDO A) se lee automáticamente si existe. Los registros antiguos o sin valor muestran «No registrado». Al agregar/actualizar, un destinatario vacío conserva el dato anterior; el reemplazo completo utiliza solo el Excel nuevo. Para incorporar destinatarios históricos, vuelve a cargar el Excel completo con dicha columna. Los comprobantes alargados muestran escudo, HT, fecha, documento, destinatario y asunto; la impresión conserva esos campos y oculta acciones. Son consultas informativas, no cargos de recepción.
+El destinatario se lee siempre de la columna K (11), independientemente de su encabezado. Los registros antiguos o sin valor muestran «No registrado». Al agregar/actualizar, un destinatario vacío conserva el dato anterior; el reemplazo completo utiliza solo el Excel nuevo. Para incorporar destinatarios históricos, vuelve a cargar el Excel completo con dicha columna. Los comprobantes alargados muestran escudo, HT, fecha, documento, destinatario y asunto; la impresión conserva esos campos y oculta acciones. Son consultas informativas, no cargos de recepción.
